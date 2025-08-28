@@ -1,0 +1,109 @@
+<div class="user-profile">
+  <h1>Thông Tin Cá Nhân</h1>
+  
+  <!-- Loading spinner -->
+  <div *ngIf="isLoading" class="loading-container">
+    <div class="spinner"></div>
+    <p>Đang tải thông tin...</p>
+  </div>
+
+  <!-- Error message -->
+   <!--
+  <div *ngIf="errorMessage && !isLoading" class="error-container">
+    <div class="error-message">
+      <i class="error-icon">⚠️</i>
+      <p>{{ errorMessage }}</p>
+      <button class="btn btn-retry" (click)="reloadData()">Thử lại</button>
+    </div>
+  </div>
+-->
+  <!-- Profile content -->
+  <div *ngIf="!isLoading && !errorMessage" class="profile-container">
+    <table class="profile-table">
+      <tr>
+        <th>ID</th>
+        <td>{{ user.id }}</td>
+      </tr>
+      <tr>
+        <th>Họ và Tên</th>
+        <td>{{ user.fullName || user.name || 'Chưa cập nhật' }}</td>
+      </tr>
+      <tr>
+        <th>Email</th>
+        <td>{{ user.email || 'Chưa cập nhật' }}</td>
+      </tr>
+      <tr>
+        <th>Số điện thoại</th>
+        <td>{{ user.phone || 'Chưa cập nhật' }}</td>
+      </tr>
+      <tr>
+        <th>Ngày Sinh</th>
+        <td>{{ formatDate(user.dob) || 'Chưa cập nhật' }}</td>
+      </tr>
+      <tr>
+        <th>Địa Chỉ</th>
+        <td>{{ user.address || 'Chưa cập nhật' }}</td>
+      </tr>
+    </table>
+    
+    <!-- Action buttons -->
+    
+    <div class="action-buttons">
+      <button class="btn btn-primary" (click)="editProfile()">
+        <i class="btn-icon">✏️</i>
+        Chỉnh sửa
+      </button>
+      <button class="btn btn-secondary" (click)="reloadData()">
+        <i class="btn-icon">🔄</i>
+        Làm mới
+      </button>
+      <button class="btn btn-logout" (click)="logout()">
+        <i class="btn-icon">🚪</i>
+        Đăng xuất
+      </button>
+    </div>
+  </div>
+
+  <!-- Fallback when user data exists but with error -->
+  <div *ngIf="!isLoading && errorMessage && user.id" class="profile-container fallback">
+    <!--
+    <div class="fallback-notice">
+      <p>⚠️ Hiển thị dữ liệu tạm thời do lỗi kết nối</p>
+    </div>
+  -->
+    <table class="profile-table">
+      <tr>
+        <th>ID</th>
+        <td>{{ user.id }}</td>
+      </tr>
+      <tr>
+        <th>Họ và Tên</th>
+        <td>{{ user.fullName || user.name || 'Chưa cập nhật' }}</td>
+      </tr>
+      <tr>
+        <th>Email</th>
+        <td>{{ user.email || 'Chưa cập nhật' }}</td>
+      </tr>
+      <tr>
+        <th>Số điện thoại</th>
+        <td>{{ user.phone || 'Chưa cập nhật' }}</td>
+      </tr>
+      <tr>
+        <th>Ngày Sinh</th>
+        <td>{{ formatDate(user.dob) || 'Chưa cập nhật' }}</td>
+      </tr>
+      <tr>
+        <th>Địa Chỉ</th>
+        <td>{{ user.address || 'Chưa cập nhật' }}</td>
+      </tr>
+    </table>
+    <!--
+    <div class="action-buttons">
+      <button class="btn btn-retry" (click)="reloadData()">
+        <i class="btn-icon">🔄</i>
+        Thử tải lại
+      </button>
+    </div>
+  -->
+  </div>
+</div>
